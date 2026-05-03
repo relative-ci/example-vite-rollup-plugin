@@ -17,8 +17,8 @@ jobs:
 
       # Build and output webpack stats to dist/webpack-stats.json
       - run: npm run build
-        with:
-          key: ${{ secrets.RELATIVE_CI_KEY }}
+        env:
+          RELATIVE_CI_KEY: ${{ secrets.RELATIVE_CI_KEY }}
 
       - name: Archive production artifacts
         uses: actions/upload-artifact@v7
