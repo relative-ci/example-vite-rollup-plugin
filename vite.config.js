@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 import webpackStatsPlugin from 'rollup-plugin-webpack-stats';
 import rollupStats from 'rollup-plugin-stats';
 import { bundleStats } from 'rollup-plugin-bundle-stats';
+import relativeCiAgent from '@relative-ci/rollup-plugin';
 
 export default defineConfig(() => ({
   build: {
@@ -27,5 +28,7 @@ export default defineConfig(() => ({
     rollupStats(),
     // Generate bundle-stats.html report
     bundleStats(),
+    // Send Vite stats and CI information to RelativeCI
+    relativeCiAgent(),
   ],
 }));
